@@ -1,4 +1,4 @@
-﻿# 02 zygote 的启动流程
+# 02 zygote 的启动流程
 
 > **逐字稿**：`C:\Users\18369\Documents\ZhuangFengYuan\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P2 2. zygote的启动流程.doc`
 > 上一讲：[01 Android 整体启动流程](01-Android整体启动流程.md)｜下一讲：[03 system_server 进程的创建](03-system_server进程的创建.md)
@@ -29,7 +29,24 @@ app_main.cpp(main) → 初始化 AndroidRuntime → start()
 
 **答案：一个进程里包一个虚拟机。进程的概念更大。**
 
-**从源码里看出来的**：`runtime.start()` 里"**创建虚拟机**"这一步，是在**当前进程内部**执行的 —— 虚拟机是这个进程启动出来的运行时环境。
+**怎么从源码看出来**（没有哪一行写着这句结论，是 4 处拼起来的）：
+
+| # | 看哪里 | 看到什么 |
+|---|---|---|
+| ① | [`app_main.cpp:185` ↗](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/cmds/app_process/app_main.cpp;l=185) | `AppRuntime runtime(...)` 是 `main()` **栈上**的对象；[`:336` ↗](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/cmds/app_process/app_main.cpp;l=336) 的 `runtime.start(...)` 是普通成员函数调用 —— **整个 `main()` 里没有 `fork` / `execve`** |
+| ② | [`AndroidRuntime.cpp:1268` ↗](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/core/jni/AndroidRuntime.cpp;l=1268) | `startVm(&mJavaVM, &env, ...)`：`mJavaVM` 是类的 **static 成员**（[头文件:140 ↗](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/core/jni/include/android_runtime/AndroidRuntime.h;l=140)），`env` 是**栈上局部变量** —— 传进去的都是**本进程的地址** |
+| ③ | [`AndroidRuntime.cpp:1170` ↗](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/core/jni/AndroidRuntime.cpp;l=1170) | 里面是 `JNI_CreateJavaVM(pJavaVM, pEnv, &initArgs)` —— 一个 **libart 里的普通 C 函数**，出参把指针写回调用者内存 |
+| ④ | [`AndroidRuntime.cpp:1320` ↗](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/core/jni/AndroidRuntime.cpp;l=1320) | 紧接着**同一个函数**里 `env->CallStaticVoidMethod(...)` 调 `ZygoteInit.main()` |
+
+**AOSP 自己有一句注释几乎把答案写明了**（`AndroidRuntime.cpp:1166`，就在 `JNI_CreateJavaVM` 上面 4 行）：
+
+> The JavaVM\* is essentially per-process, and the JNIEnv\* is per-thread.
+
+**最快的验证法是反证**：VM 若在另一个进程，`env`（`JNIEnv*`）就是别的进程的地址，本进程一解引用就崩。而第 ④ 步就在同一函数里拿它调 Java 方法 —— 所以 VM 只能在本进程。
+
+> ⚠️ **别推过头**：这只能说明 **zygote 自己建了 VM**。**应用进程不会再建一次**，它们 fork 自 zygote，直接继承已建好的 VM（写时复制）。全系统 `runtime.start()` 只在 zygote 跑；`am` / `pm` 这类 `app_process` 工具进程是例外，它们也自己建。
+>
+> 行号按 2026-11-30 的 `aosp-main` 实测；漂了就用 `Ctrl+F` 搜 `mJavaVM` / `JNI_CreateJavaVM`。
 
 ### 1.1 那为什么要"一进程一虚拟机"（**面试题**）
 
@@ -165,8 +182,9 @@ runtime.start(...);      // ② 启动运行时
 
 | 环节 | 位置 |
 |---|---|
-| native 入口：`app_main.cpp` 的 `main()` | [app_main.cpp ↗](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/cmds/app_process/app_main.cpp) |
-| `AndroidRuntime.start()`（建虚拟机、注册 JNI、过桥） | [AndroidRuntime.cpp ↗](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/core/jni/AndroidRuntime.cpp) |
+| native 入口：`app_main.cpp` 的 `main()` | [app_main.cpp:185 ↗](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/cmds/app_process/app_main.cpp;l=185) |
+| `AndroidRuntime.start()`（建虚拟机、注册 JNI、过桥） | [AndroidRuntime.cpp:1211 ↗](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/core/jni/AndroidRuntime.cpp;l=1211) |
+| 建 VM：`startVm()` → `JNI_CreateJavaVM` | [AndroidRuntime.cpp:1268 ↗](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/core/jni/AndroidRuntime.cpp;l=1268) ／ [`:1170` ↗](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/core/jni/AndroidRuntime.cpp;l=1170) |
 | **`ZygoteInit.main()`**（预加载 / socket / fork / 死循环） | [ZygoteInit.java:817 ↗](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/core/java/com/android/internal/os/ZygoteInit.java;l=817) |
 
 ---
