@@ -35,3 +35,16 @@ desktop.ini
 
 # ---- 工模微实现（atcid_micro.py）跑出来的记账文件 ----
 records.log
+
+# ---- 工模微实现：本地构建产物（VS / CMake 生成，别进仓库）----
+.vs/
+out/
+build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.ipch
