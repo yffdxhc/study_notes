@@ -1,0 +1,3 @@
+G:/BaiduSyncdisk/.cloud/[冬雪][uid0000000001]/study_notes/在岗学习/工模/out/build/x64-Debug/CMakeFiles/atcid_micro.dir
+G:/BaiduSyncdisk/.cloud/[冬雪][uid0000000001]/study_notes/在岗学习/工模/out/build/x64-Debug/CMakeFiles/edit_cache.dir
+G:/BaiduSyncdisk/.cloud/[冬雪][uid0000000001]/study_notes/在岗学习/工模/out/build/x64-Debug/CMakeFiles/rebuild_cache.dir
