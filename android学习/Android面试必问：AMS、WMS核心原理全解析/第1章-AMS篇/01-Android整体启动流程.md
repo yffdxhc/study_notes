@@ -1,6 +1,6 @@
 # 01 Android 整体启动流程
 
-> **逐字稿**：`C:\Users\18369\Documents\ZhuangFengYuan\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P1 1.Android整体启动流程简析.doc`
+> **逐字稿**：`..\..\..\..\稿子\android学习\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P1 1.Android整体启动流程简析.doc`
 > 下一讲：[02 zygote 的启动流程](02-zygote的启动流程.md)
 > 导读：[00 导读与规范](../00-导读与规范.md)
 > **值得回看**：老师对着**简化的启动链路图**从上电一路走到 App 启动，先把整条链建立起来再看细节

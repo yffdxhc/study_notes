@@ -1,6 +1,6 @@
 ﻿# 01 生命周期中何时创建 Window
 
-> **逐字稿**：`C:\Users\18369\Documents\ZhuangFengYuan\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P7 1.activity生命周期中何时创建Window的.doc`
+> **逐字稿**：`..\..\..\..\稿子\android学习\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P7 1.activity生命周期中何时创建Window的.doc`
 > 下一讲：[02 Window 到底在哪个生命周期创建](02-Window在哪个生命周期创建.md)
 > 导读：[00 导读与规范](../00-导读与规范.md)
 > **值得回看**：老师开头那段"这张关系图谁都见过，但**它们什么时候建立联系**你答不上来"，以及他现场从 `handleLaunchActivity` 点进 `performLaunchActivity` → `attach`

@@ -1,6 +1,6 @@
 ﻿# 07 绘制用的是同一个 [Canvas](../../../辅助稿/术语表.md#surface-canvas) 吗
 
-> **逐字稿**：`C:\Users\18369\Documents\ZhuangFengYuan\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P13 7.View 的绘制过程中用的是同一个canvas吗_.doc`
+> **逐字稿**：`..\..\..\..\稿子\android学习\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P13 7.View 的绘制过程中用的是同一个canvas吗_.doc`
 > 上一讲：[06 Handler 如何消化 UI 刷新消息](06-Handler如何消化UI刷新消息.md)
 > 导读：[00 导读与规范](../00-导读与规范.md)
 > **值得回看**：老师从 `performDraw` 一路点到 `Surface.lockCanvas()` **拿到第一个 Canvas**，再点进 `View.draw` → `dispatchDraw` 验证"同一个传下去"

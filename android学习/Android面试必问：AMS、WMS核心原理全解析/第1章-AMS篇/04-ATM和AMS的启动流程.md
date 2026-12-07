@@ -1,6 +1,6 @@
 ﻿# 04 [ATM](../../../辅助稿/术语表.md#ams-atm) 和 [AMS](../../../辅助稿/术语表.md#ams-atm) 的启动流程
 
-> **逐字稿**：`C:\Users\18369\Documents\ZhuangFengYuan\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P4 4.ATM和AMS的启动流程.doc`
+> **逐字稿**：`..\..\..\..\稿子\android学习\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P4 4.ATM和AMS的启动流程.doc`
 > 上一讲：[03 system_server 进程的创建](03-system_server进程的创建.md)｜下一讲：[05 Activity 的启动流程](05-Activity的启动流程.md)
 > 导读：[00 导读与规范](../00-导读与规范.md)
 > **值得回看**：老师**在源码里现场搜 `startSystemProcess`、`publishBinderService`**，一路点进 `Lifecycle` 内部类，演示"看名字预判 + 跳进去验证"的读源码手法

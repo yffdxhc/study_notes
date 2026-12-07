@@ -1,6 +1,6 @@
 ﻿# 02 Window 到底在哪个生命周期创建
 
-> **逐字稿**：`C:\Users\18369\Documents\ZhuangFengYuan\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P8 2.window到底是在Activity哪个生命周期创建的_.doc`
+> **逐字稿**：`..\..\..\..\稿子\android学习\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P8 2.window到底是在Activity哪个生命周期创建的_.doc`
 > 上一讲：[01 生命周期中何时创建 Window](01-生命周期中何时创建Window.md)｜下一讲：[03 ViewRootImpl 与 Activity 之间的桥](03-ViewRootImpl与Activity之间的桥.md)
 > 导读：[00 导读与规范](../00-导读与规范.md)
 > **值得回看**：老师在 `handleResumeActivity` 里逐行念 `r.window = activity.getWindow()` → `wm.addView(decor, l)`，然后一路点进 `WindowManagerImpl` → `WindowManagerGlobal` → `ViewRootImpl.setView`

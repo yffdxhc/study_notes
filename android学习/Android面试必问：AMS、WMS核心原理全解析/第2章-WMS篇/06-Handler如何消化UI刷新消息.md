@@ -1,6 +1,6 @@
 ﻿# 06 [Handler](../../../辅助稿/术语表.md#handler) 如何消化 UI 刷新消息
 
-> **逐字稿**：`C:\Users\18369\Documents\ZhuangFengYuan\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P12 6.handler 如何管理和消化 UI刷新消息的.doc`
+> **逐字稿**：`..\..\..\..\稿子\android学习\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P12 6.handler 如何管理和消化 UI刷新消息的.doc`
 > 上一讲：[05 子线程能更新 UI 吗](05-子线程更新UI.md)｜下一讲：[07 绘制用的是同一个 Canvas 吗](07-绘制是否用同一个Canvas.md)
 > 导读：[00 导读与规范](../00-导读与规范.md)
 > **值得回看**：老师画消息队列（队头/队尾）、演示 `handler.post` 拿不到宽高而 `postDelayed` 能拿到，最后用 **`Looper` 的 Printer 接口**推演出"用消息耗时做性能监控"

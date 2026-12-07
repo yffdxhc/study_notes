@@ -1,6 +1,6 @@
 ﻿# 03 [ViewRootImpl](../../../辅助稿/术语表.md#viewrootimpl) 与 Activity 之间的桥
 
-> **逐字稿**：`C:\Users\18369\Documents\ZhuangFengYuan\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P9 3.viewRootImpl 与Activty之间的桥 Window是怎么搭建起来的_.doc`
+> **逐字稿**：`..\..\..\..\稿子\android学习\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P9 3.viewRootImpl 与Activty之间的桥 Window是怎么搭建起来的_.doc`
 > 上一讲：[02 Window 到底在哪个生命周期创建](02-Window在哪个生命周期创建.md)｜下一讲：[04 onResume 里能度量 View 宽高吗](04-onResume中能否度量View宽高.md)
 > 导读：[00 导读与规范](../00-导读与规范.md)
 > **值得回看**：老师顺着 `setView` 往下点，指出 `mWindowSession` **本身就是一个 [Binder](../../../辅助稿/术语表.md#binder)**，"把 WindowState 交给 SurfaceFlinger"那一下

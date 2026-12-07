@@ -1,6 +1,6 @@
 ﻿# 04 onResume 里能度量 View 宽高吗
 
-> **逐字稿**：`C:\Users\18369\Documents\ZhuangFengYuan\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P10 4.在onResume函数中可以度量view的宽高吗_.doc`
+> **逐字稿**：`..\..\..\..\稿子\android学习\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P10 4.在onResume函数中可以度量view的宽高吗_.doc`
 > 上一讲：[03 ViewRootImpl 与 Activity 之间的桥](03-ViewRootImpl与Activity之间的桥.md)｜下一讲：[05 子线程能更新 UI 吗](05-子线程更新UI.md)
 > 导读：[00 导读与规范](../00-导读与规范.md)
 > **值得回看**：老师现场在 `onResume` 里打印 `decorView.getWidth()`，**控制台输出 0**，然后立刻反问"为什么是 0"

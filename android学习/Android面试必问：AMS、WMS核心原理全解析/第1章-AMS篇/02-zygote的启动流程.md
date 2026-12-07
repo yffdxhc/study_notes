@@ -1,6 +1,6 @@
 # 02 zygote 的启动流程
 
-> **逐字稿**：`C:\Users\18369\Documents\ZhuangFengYuan\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P2 2. zygote的启动流程.doc`
+> **逐字稿**：`..\..\..\..\稿子\android学习\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P2 2. zygote的启动流程.doc`
 > 上一讲：[01 Android 整体启动流程](01-Android整体启动流程.md)｜下一讲：[03 system_server 进程的创建](03-system_server进程的创建.md)
 > 导读：[00 导读与规范](../00-导读与规范.md)
 > **值得回看**：老师**逐行翻 Android 11 源码**（`app_main.cpp` → `AndroidRuntime.start` → `ZygoteInit.main`），一路点进 JNI 调 Java 的那一下

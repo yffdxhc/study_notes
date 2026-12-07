@@ -1,6 +1,6 @@
 ﻿# 06 Activity 的生命周期和栈管理
 
-> **逐字稿**：`C:\Users\18369\Documents\ZhuangFengYuan\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P6 6.Activity的生命周期和栈的管理.doc`
+> **逐字稿**：`..\..\..\..\稿子\android学习\Android面试必问：AMS、WMS核心原理全解析\Android面试必问_AMS、WMS核心原理全解析 - P6 6.Activity的生命周期和栈的管理.doc`
 > 上一讲：[05 Activity 的启动流程](05-Activity的启动流程.md)
 > 导读：[00 导读与规范](../00-导读与规范.md)
 > **值得回看**：老师**在白板画生命周期管理的类图**（ClientLifecycleManager → [ClientTransaction](../../../辅助稿/术语表.md#clienttransaction) → Item），以及现场跑 `dumpsys activity` 看栈信息
